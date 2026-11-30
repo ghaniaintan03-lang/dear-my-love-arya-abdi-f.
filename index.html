@@ -2,102 +2,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Birthday, sayangkuu duniaku! 🤍</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Georgia, serif;
-      color: #edf5ff;
-      background: linear-gradient(145deg, #071a38, #123d70, #07152e);
-      text-align: center;
-    }
-    section {
-      min-height: 100vh;
-      padding: 90px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-    h1 { font-size: clamp(38px, 8vw, 68px); }
-    h2 { font-size: 32px; }
-    p {
-      max-width: 600px;
-      line-height: 1.9;
-      font-size: 17px;
-    }
-    .small { color: #b9d9ff; letter-spacing: 3px; }
-    button {
-      background: #dcecff;
-      color: #102c50;
-      border: 0;
-      border-radius: 30px;
-      padding: 14px 25px;
-      font-size: 15px;
-      cursor: pointer;
-      margin: 10px;
-    }
-    .card {
-      background: #ffffff12;
-      border: 1px solid #ffffff30;
-      border-radius: 22px;
-      padding: 28px;
-      max-width: 650px;
-      width: 100%;
-    }
-    .heart { font-size: 55px; }
-    footer { padding: 30px; color: #b9d9ff; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Dearest Arya ♡</title>
+
+<style>
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  color: #466384;
+  background: linear-gradient(180deg,#dff2ff,#f5f9ff,#e7eaff);
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  padding: 85px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+h1 {
+  font-size: clamp(42px,8vw,76px);
+  color: #547ba6;
+  line-height: 1.15;
+  margin: 25px 0;
+}
+
+h2 {
+  font-size: clamp(28px,5vw,42px);
+  color: #6388b2;
+}
+
+p {
+  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.eyebrow {
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: #89a9cc;
+}
+
+button {
+  border: 1px solid #d1e4f8;
+  background: #fff;
+  color: #6486ac;
+  padding: 14px 27px;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 12px;
+  box-shadow: 0 5px 18px #a8c8e533;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-4px);
+  background: #eaf5ff;
+}
+
+.decor {
+  position: absolute;
+  color: #fff;
+  opacity: .8;
+  pointer-events: none;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-18px) rotate(8deg); }
+}
+
+.star1 { top: 12%; left: 10%; font-size: 30px; }
+.star2 { top: 25%; right: 12%; font-size: 22px; }
+.star3 { bottom: 18%; left: 17%; font-size: 25px; }
+.star4 { bottom: 12%; right: 13%; font-size: 35px; }
+
+.card {
+  width: min(100%,650px);
+  padding: 32px;
+  border-radius: 28px;
+  background: #ffffffa8;
+  border: 1px solid #fff;
+  box-shadow: 0 12px 40px #8eafd326;
+  backdrop-filter: blur(8px);
+}
+
+.heart {
+  font-size: 48px;
+  color: #a8c9ed;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  width: min(100%,600px);
+}
+
+.photo {
+  aspect-ratio: 1;
+  border: 8px solid white;
+  border-radius: 15px;
+  background: linear-gradient(140deg,#c9e6ff,#e9e8ff);
+  box-shadow: 0 7px 20px #8eafd333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7395b8;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(3,75px);
+  gap: 8px;
+  justify-content: center;
+  margin: 25px;
+}
+
+.cells button {
+  width: 75px;
+  height: 75px;
+  margin: 0;
+  padding: 0;
+  border-radius: 15px;
+  font-size: 28px;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #89a9cc;
+}
+
+</style>
 </head>
+
 <body>
 
 <section>
-  <div class="small">A LITTLE SURPRISE FOR YOU</div>
-  <h1>Happy Birthday,<br>sayangkuuu! ♡</h1>
-  <p>to someone who makes my little world a little more special.</p>
-  <button onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
-    please open your surprise ♡
-  </button>
+  <span class="decor star1">✧</span>
+  <span class="decor star2">✦</span>
+  <span class="decor star3">♡</span>
+  <span class="decor star4">✧</span>
+
+  <div class="eyebrow">A LITTLE WORLD MADE JUST FOR YOU</div>
+  <div class="heart">☾ ♡</div>
+  <h1>Happy Birthday,<br>sayangkuuuu!</h1>
+  <p>i made a little something for someone who means so much to me.</p>
+  <button onclick="goTo('letter')">please open your surprise ♡</button>
+  <p style="font-size:13px">scroll down to explore our little world ✧</p>
 </section>
 
 <section id="letter">
+  <span class="decor star1">✦</span>
+  <span class="decor star4">♡</span>
+  <div class="eyebrow">A LETTER FOR YOU</div>
+  <h2>dear, my love.</h2>
   <div class="card">
-    <div class="heart">💙</div>
-    <h2>dear, my love of my life.</h2>
+    <div class="heart">💌</div>
     <p>
-      HAPPY BIRTHDAY SAYANGKU DUNIAKU!
-      akhirnya hari yang kamu dann akuu tunggu-tunggu dateng juga.
-      i hope this new chapter brings you lots of happiness, more reasons
-      to smile, and so many good things, semogaa di umur kamu yang ke 20 inii 
-      kamu selalu sehatt, diberi kemudahan di setiap langkah yang kamu jalani,
-      selalu di kelilingi oleh orang orang dan hal  baik, dilancarkan rezekinya, dan 
-      semua yang saat ini kamu sedang perjuangkan bisa satu per satu tercapai,
-      semoga makin sayang samaa akuu dan keluarga dan diri kamu sendiri yaa sayangg
-      be happy duniakuu sayangg anak kicikku suamiku, you deserve all the good things in this world
-      i love u so soo much more than more, i love u infinity cintaku duniaku
- 
+      helloooo bayikkk!! HAPPY BIRTHDAYYYY!!
+      HAHAHAHA. i hope this new chapter brings you lots
+      of happiness, more reasons to smile, and so many
+      good things.
     </p>
     <p>
-      thank you for being part of my little world.
-      i'm happy that i get to know you, make memories with you,
-      take silly pictures of you, and write all these little things
-      just for you. n i'm so sooo glad to have u in my life, arya abdi firmansyah
+      semoga di umur yang baru ini kamu selalu sehat,
+      selalu dikelilingi hal-hal baik, dan semua yang
+      lagi kamu usahain bisa satu per satu tercapai.
+      please be happy, bayikkk, you deserve all the
+      good things in this world.
     </p>
-    <p>
-      please remember to take care of yourself, eat well,
-      get enough sleep, and don't be too hard on yourself.
-      i'm always wishing the best for you, and u should know that every part
-      of me loves every pieces of you
-    </p>
-    <p>i love you more than anything, without end 🤍</p>
+    <p>with lots of love, always. 🤍</p>
   </div>
 </section>
 
 <section>
-  <h2>little things i love about you</h2>
+  <span class="decor star2">✧</span>
+  <div class="eyebrow">A FEW LITTLE THINGS</div>
+  <h2>things i love about you</h2>
   <div class="card">
     <p>♡ your voice, especially when you tell me random stories.</p>
     <p>♡ the way you make me laugh.</p>
@@ -108,24 +213,137 @@
 </section>
 
 <section>
-  <h2>my favorite memories</h2>
+  <span class="decor star1">✦</span>
+  <div class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</div>
+  <h2>our little gallery</h2>
+  <p>some of my favorite moments, kept in little frames. ♡</p>
+
+  <div class="photo-grid">
+    <div class="photo">your photo goes here ♡</div>
+    <div class="photo">your photo goes here ♡</div>
+    <div class="photo">our picture goes here ♡</div>
+    <div class="photo">our picture goes here ♡</div>
+  </div>
+  <p style="font-size:13px">we'll fill these little frames with our pictures!</p>
+</section>
+
+<section>
+  <span class="decor star3">♡</span>
+  <div class="eyebrow">A LITTLE GAME FOR YOU</div>
+  <h2>You Won My Heart</h2>
+  <p>let's play a little tic tac toe, babyyy!</p>
+
   <div class="card">
-    <p>every picture has its own little story.</p>
-    <p>and i hope we'll have many more moments to capture together.</p>
-    <p>📷 your photos and our pictures will go here!</p>
+    <div class="cells" id="board">
+      <button onclick="play(0)"></button>
+      <button onclick="play(1)"></button>
+      <button onclick="play(2)"></button>
+      <button onclick="play(3)"></button>
+      <button onclick="play(4)"></button>
+      <button onclick="play(5)"></button>
+      <button onclick="play(6)"></button>
+      <button onclick="play(7)"></button>
+      <button onclick="play(8)"></button>
+    </div>
+    <p id="gameMessage">you are X, i'm O. good luckkk!</p>
+    <button onclick="resetGame()">play again ♡</button>
   </div>
 </section>
 
 <section>
-  <div class="heart">♡</div>
-  <h1>sejuta sayangku untukmu dan sejuta doaku untukmu.</h1>
-  <p>happy birthday once again, my favorite person.</p>
-  <button onclick="alert('SURPRISEEEE!! you are loved more than you know. 🤍')">
-    one last surprise!
-  </button>
+  <span class="decor star1">✧</span>
+  <span class="decor star4">✦</span>
+  <div class="heart">☁️</div>
+  <h2>one last thing...</h2>
+  <p>there's something i want you to remember.</p>
+  <button onclick="showSurprise()">open your final surprise ♡</button>
+  <div class="card" id="surprise" hidden>
+    <div class="heart">♡</div>
+    <h2>you are so loved.</h2>
+    <p>
+      thank you for being you, bayikk.
+      i hope life treats you gently, and i hope
+      you never forget how special you are.
+    </p>
+    <p>happy birthday, my favorite person. 🤍</p>
+  </div>
 </section>
 
-<footer>made with love, just for you. ♡</footer>
+<footer>
+  made with love, just for you. ♡
+  <br>☾ ✧ ⋆｡˚
+</footer>
+
+<script>
+function goTo(id) {
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function showSurprise() {
+  document.getElementById("surprise").hidden = false;
+}
+
+let board = ["","","","","","","","",""];
+let finished = false;
+
+const wins = [
+  [0,1,2],[3,4,5],[6,7,8],
+  [0,3,6],[1,4,7],[2,5,8],
+  [0,4,8],[2,4,6]
+];
+
+function checkWinner() {
+  for (const line of wins) {
+    const [a,b,c] = line;
+    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+      return board[a];
+    }
+  }
+  return board.every(cell => cell !== "") ? "draw" : null;
+}
+
+function updateBoard() {
+  document.querySelectorAll("#board button").forEach((btn,i) => {
+    btn.textContent = board[i];
+  });
+}
+
+function play(i) {
+  if (finished || board[i]) return;
+
+  board[i] = "X";
+  updateBoard();
+
+  let result = checkWinner();
+  if (result) return endGame(result);
+
+  let empty = board.map((v,i) => v === "" ? i : null).filter(v => v !== null);
+  let computer = empty[Math.floor(Math.random() * empty.length)];
+
+  if (computer !== undefined) board[computer] = "O";
+  updateBoard();
+
+  result = checkWinner();
+  if (result) endGame(result);
+}
+
+function endGame(result) {
+  finished = true;
+  document.getElementById("gameMessage").textContent =
+    result === "X" ? "YOU WON!! just like you won my heart. ♡" :
+    result === "O" ? "HAHAHA i won this round, but you won my heart!" :
+    "it's a draw! but you already won the best prize: my heart. ♡";
+}
+
+function resetGame() {
+  board = ["","","","","","","","",""];
+  finished = false;
+  updateBoard();
+  document.getElementById("gameMessage").textContent =
+    "you are X, i'm O. good luckkk!";
+}
+</script>
 
 </body>
 </html>
+
