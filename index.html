@@ -185,6 +185,67 @@ footer {
   text-align: left;
   border-radius: 14px;
 }
+  /* OPEN WHEN LETTERS */
+
+.letters-section {
+  width: 100%;
+}
+
+.letters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: min(100%, 650px);
+  margin: 25px auto 0;
+}
+
+.letter-card {
+  background: #ffffffb8;
+  border: 1px solid white;
+  border-radius: 18px;
+  padding: 18px;
+  text-align: left;
+  box-shadow: 0 8px 25px #8eafd320;
+}
+
+.letter-card summary {
+  list-style: none;
+  cursor: pointer;
+  color: #7195bd;
+  font-weight: 600;
+  text-align: center;
+  padding: 10px 4px;
+}
+
+.letter-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.letter-card summary .envelope {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+.letter-card[open] {
+  background: #f5f9ff;
+}
+
+.letter-content {
+  border-top: 1px solid #dce8f6;
+  padding-top: 15px;
+  margin-top: 12px;
+  color: #71839a;
+  font-size: 13px;
+  line-height: 1.9;
+  text-align: left;
+}
+
+@media (max-width: 500px) {
+  .letters-grid {
+    grid-template-columns: 1fr;
+  }
+}  
 </style>
 </head>
 
@@ -324,6 +385,194 @@ happy birthday once again, my favorite boy. i hope life treats you gently, today
     <p style="font-size:13px">
       pick a song, sit back, and enjoy. ♡
     </p>
+  </div>
+</section>
+
+<section class="letters-section">
+  <span class="decor star2">♡</span>
+  <span class="decor star3">✉</span>
+
+  <div class="eyebrow">A FEW WORDS FROM ME TO YOU</div>
+  <h2>open when... 💌</h2>
+  <p>
+    little letters for different versions of you.
+    open one whenever you need it, my love. ♡
+  </p>
+
+  <div class="letters-grid">
+
+    <details class="letter-card">
+      <summary>
+        <span class="envelope">💌</span>
+        open when you miss me
+      </summary>
+      <div class="letter-content">
+        heyyyy bayikkk, are you missing me? HAHAHA.
+        well, guess what? i'm probably missing you too.
+        i wish i could be right beside you right now,
+        holding your hand, hugging you, and telling you
+        all the little things i couldn't say through a screen.
+        but even when we're apart, i hope you remember
+        that there's someone who thinks about you throughout
+        the day. someone who keeps little memories of you
+        and smiles at the smallest things that remind her of you.
+        distance doesn't make you any less important to me.
+        so until i can see you again, imagine me giving you
+        the biggest hug ever. i love you, bayikkk. 🤍
+      </div>
+    </details>
+
+    <details class="letter-card">
+      <summary>
+        <span class="envelope">💌</span>
+        open when you're sad
+      </summary>
+      <div class="letter-content">
+        helooo sayang. you don't have to pretend to be okay
+        all the time, alright? you can have bad days,
+        you can feel tired, and you can let yourself
+        be sad without feeling guilty about it.
+        i wish i could sit beside you right now,
+        listen to everything you want to say,
+        and give you a warm hug without asking you
+        to explain every little thing.
+        please don't be too hard on yourself.
+        whatever you're feeling right now deserves
+        a little kindness too. take your time, duniakuu.
+        i'm always wishing you a softer day tomorrow. ♡
+      </div>
+    </details>
+
+    <details class="letter-card">
+      <summary>
+        <span class="envelope">💌</span>
+        open when you can't sleep
+      </summary>
+      <div class="letter-content">
+        knock knock, r u still awake cayaangg?.
+        i wish i could be there to keep you company
+        until your eyes finally get heavy.
+        maybe i'd tell you random stories,
+        play with your hair, or just stay quiet
+        while we enjoy each other's presence.
+        but for now, please put your phone down
+        for a little while, get comfortable,
+        and let your mind rest.
+        you don't have to figure everything out tonight.
+        tomorrow can wait. close your eyes, bayikkk.
+        imagine a little kiss on your forehead from me.
+        goodnight, i love you infinity my favorite person. 🤍
+      </div>
+    </details>
+
+    <details class="letter-card">
+      <summary>
+        <span class="envelope">💌</span>
+        open when you need a reminder that you're loved
+      </summary>
+      <div class="letter-content">
+        sayaangggg, i hope you never forget how much you mean to me yaaaa.
+        i love the little things about you, the way you talk,
+        the way you laugh, your random stories, the way you stare at me
+        and even the tiny habits you probably don't notice.
+        you don't have to do something extraordinary
+        to deserve love. you don't have to be perfect
+        or have everything figured out.
+        you are someone worth loving simply because
+        you're you. and i'm really glad that i get
+        to know you this closely.
+        so whenever you doubt it, come back to this letter.
+        you're loved, cintakuuu. more than anythinggg. ♡
+      </div>
+    </details>
+
+    <details class="letter-card">
+      <summary>
+        <span class="envelope">💌</span>
+        open when you feel like giving up
+      </summary>
+      <div class="letter-content">
+        sayaangkuuu, don't give up on yourself just yet, okay?
+        i know some days can feel so heavy,
+        especially when things don't go the way you planned.
+        but please remember that one difficult moment
+        doesn't define your whole journey.
+        you have come this far, and even if you don't
+        see it right now, every little effort matters.
+        you are allowed to pause, take a breath,
+        and start again when you're ready.
+        i'm proud of you for trying, even on the days
+        when trying feels like the hardest thing to do.
+        one step at a time, my love of my life. 🤍
+      </div>
+    </details>
+
+    <details class="letter-card">
+      <summary>
+        <span class="envelope">💌</span>
+        open when you have a bad day
+      </summary>
+      <div class="letter-content">
+        oh nooo, did today treat you badly cintakuuu?
+        come here, let me give you a hug first.
+        i'm sorry if today wasn't as kind to you
+        as you deserved. i hope you don't carry
+        all the frustration into tomorrow.
+        you've done enough for today, bayikk.
+        you don't need to keep proving yourself
+        or force yourself to be productive every second.
+        get something nice to eat, take a shower,
+        rest your body, and do something that makes
+        you feel a little better.
+        tomorrow is another chance, and i'm rooting for you.
+        always. ♡
+      </div>
+    </details>
+
+    <details class="letter-card">
+      <summary>
+        <span class="envelope">💌</span>
+        open when you need a reason to smile
+      </summary>
+      <div class="letter-content">
+        HAHAHAHA HELLOOOO CINTAKUUUUU, SMILE A LITTLE PLSS!! SAY CHEESEE!!
+        do you remember how silly we can be together?
+        all the random conversations, the little jokes,
+        the moments when we laugh at things
+        that probably aren't even funny to other people.
+        those little moments mean so much to me.
+        and if you need a reason to smile today,
+        remember that somewhere, there's a girl
+        who thinks your face is one of her favorite views.
+        yes, ME. obviously. 🤓
+        now give me your prettiest smile, bayikkk!!
+      </div>
+    </details>
+
+    <details class="letter-card">
+      <summary>
+        <span class="envelope">💌</span>
+        open when you want to know what i see in you
+      </summary>
+      <div class="letter-content">
+        i see someone with so many little things
+        that make him special to me.
+        i see your efforts, even the ones you think
+        nobody notices. i see the person behind
+        your quiet moments, your silly jokes,
+        your dreams, and all the things you keep
+        to yourself sometimes.
+        i see someone who is still growing,
+        still learning, and still figuring life out.
+        and i hope you give yourself the same patience
+        that you deserve.
+        there's so much more to you than you realize,
+        and i'm grateful that i get to see
+        different sides of you.
+        that's my Arya. my favorite boy. 🤍
+      </div>
+    </details>
+
   </div>
 </section>
 
