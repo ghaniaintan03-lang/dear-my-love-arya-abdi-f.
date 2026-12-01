@@ -155,7 +155,36 @@ footer {
   text-align: center;
   color: #89a9cc;
 }
+.music-card {
+  width: min(100%, 650px);
+  padding: 25px;
+  border-radius: 25px;
+  background: #ffffffa8;
+  border: 1px solid white;
+  box-shadow: 0 12px 40px #8eafd326;
+}
 
+.music-player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 16px;
+  margin-top: 15px;
+}
+
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.song-list button {
+  width: 100%;
+  margin: 0;
+  text-align: left;
+  border-radius: 14px;
+}
 </style>
 </head>
 
@@ -234,14 +263,69 @@ happy birthday once again, my favorite boy. i hope life treats you gently, today
     </div>
   </div>
 
-  <p style="font-size:13px"><p>
+  <p>
   these are some of the little moments i wish i could keep forever.
   every picture has its own story, and every story has a special
   place in my heart. i'm so happy that i get to have these memories
   with you, my love. ♡
 </p>
 </section>
+<section>
+  <span class="decor star2">♫</span>
+  <span class="decor star3">♡</span>
 
+  <div class="eyebrow">A LITTLE PLAYLIST FOR YOU</div>
+  <h2>songs that remind me of you ♡</h2>
+  <p>
+    a few songs that hold little pieces of my heart.
+    choose one and let it play, my love. 🤍
+  </p>
+
+  <div class="music-card">
+    <div class="song-list">
+      <button onclick="loadSong('cD71pdObpwg','Keep Me — Novo Amor')">
+        ♡ 01. Keep Me — Novo Amor
+      </button>
+
+      <button onclick="loadSong('7e4XTh7dwEI','Sayap Pelindungmu — The Overtunes')">
+        ♡ 02. Sayap Pelindungmu — The Overtunes
+      </button>
+
+      <button onclick="loadSong('3rf16_Q77WQ','Ah — Nadin Amizah')">
+        ♡ 03. Ah — Nadin Amizah
+      </button>
+
+      <button onclick="loadSong('ueABCC8eF6o','Ceritanya Jatuh Cinta — Jeje')">
+        ♡ 04. Ceritanya Jatuh Cinta — Jeje
+      </button>
+
+      <button onclick="loadSong('X4Abelos_ms','Hanya Untukmu')">
+        ♡ 05. Hanya Untukmu
+      </button>
+
+      <button onclick="loadSong('P18g4rKns6Q','Godspeed')">
+        ♡ 06. Godspeed
+      </button>
+    </div>
+
+    <p id="nowPlaying" style="font-size:14px">
+      now playing: Keep Me — Novo Amor ♡
+    </p>
+
+    <iframe
+      id="musicPlayer"
+      class="music-player"
+      src="https://www.youtube-nocookie.com/embed/cD71pdObpwg"
+      title="Birthday playlist for Arya"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+
+    <p style="font-size:13px">
+      pick a song, sit back, and enjoy. ♡
+    </p>
+  </div>
+</section>
 
 <section>
   <span class="decor star3">♡</span>
@@ -358,8 +442,15 @@ function resetGame() {
   document.getElementById("gameMessage").textContent =
     "you are X, i'm O. good luckkk!";
 }
-</script>
 
+function loadSong(videoId, songTitle) {
+  document.getElementById("musicPlayer").src =
+    "https://www.youtube-nocookie.com/embed/" + videoId;
+
+  document.getElementById("nowPlaying").textContent =
+    "now playing: " + songTitle + " ♡";
+}
+</script>
 </body>
 </html>
 
