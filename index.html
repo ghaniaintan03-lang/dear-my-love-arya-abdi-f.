@@ -244,8 +244,92 @@ footer {
 @media (max-width: 500px) {
   .letters-grid {
     grid-template-columns: 1fr;
+  } 
+}
+  /* BIRTHDAY COUNTDOWN */
+
+.countdown-card {
+  width: min(100%, 650px);
+  margin: 25px auto;
+  padding: 25px 18px;
+  background: #ffffffb8;
+  border: 1px solid white;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px #8eafd320;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.countdown-item {
+  background: #edf4fc;
+  border-radius: 15px;
+  padding: 16px 5px;
+}
+
+.countdown-number {
+  display: block;
+  color: #7195bd;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.countdown-label {
+  color: #8b9db3;
+  font-size: 11px;
+}
+
+/* PICK A LITTLE SURPRISE */
+
+.surprise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  width: min(100%, 500px);
+  margin: 25px auto;
+}
+
+.surprise-box {
+  min-height: 105px;
+  border: 1px solid white;
+  border-radius: 18px;
+  background: #edf4fc;
+  color: #7195bd;
+  font-size: 34px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px #8eafd320;
+  transition: transform 0.2s;
+}
+
+.surprise-box:hover {
+  transform: translateY(-5px);
+}
+
+.surprise-message {
+  display: none;
+  width: min(100%, 500px);
+  margin: 20px auto;
+  padding: 22px;
+  border-radius: 18px;
+  background: #ffffffc9;
+  color: #71839a;
+  line-height: 1.9;
+  border: 1px solid white;
+}
+
+@media (max-width: 500px) {
+  .countdown-number {
+    font-size: 22px;
   }
-}  
+
+  .surprise-box {
+    min-height: 85px;
+  }
+}
 </style>
 </head>
 
@@ -575,7 +659,59 @@ happy birthday once again, my favorite boy. i hope life treats you gently, today
 
   </div>
 </section>
+<!-- BIRTHDAY COUNTDOWN -->
+<section>
+  <span class="decor star2">✧</span>
+  <span class="decor star3">♡</span>
 
+  <div class="eyebrow">COUNTING DOWN TO YOUR SPECIAL DAY</div>
+  <h2>your day is almost here! ♡</h2>
+  <p>i'm counting every little moment until we get to celebrate you, bayikkk.</p>
+
+  <div class="countdown-card">
+    <div class="countdown-grid">
+      <div class="countdown-item">
+        <span class="countdown-number" id="countDays">00</span>
+        <span class="countdown-label">DAYS</span>
+      </div>
+      <div class="countdown-item">
+        <span class="countdown-number" id="countHours">00</span>
+        <span class="countdown-label">HOURS</span>
+      </div>
+      <div class="countdown-item">
+        <span class="countdown-number" id="countMinutes">00</span>
+        <span class="countdown-label">MINUTES</span>
+      </div>
+      <div class="countdown-item">
+        <span class="countdown-number" id="countSeconds">00</span>
+        <span class="countdown-label">SECONDS</span>
+      </div>
+    </div>
+    <p style="font-size:13px; margin-bottom:0;">until december 21st, my favorite boy. 🤍</p>
+  </div>
+</section>
+
+<!-- PICK A LITTLE SURPRISE -->
+<section>
+  <span class="decor star2">✧</span>
+  <span class="decor star3">♡</span>
+
+  <div class="eyebrow">A TINY SURPRISE FOR YOU</div>
+  <h2>pick a little surprise ♡</h2>
+  <p>choose one little box, bayikkk. there's something waiting for you inside.</p>
+
+  <div class="surprise-grid">
+    <button class="surprise-box" onclick="revealSurprise(0)">🎁</button>
+    <button class="surprise-box" onclick="revealSurprise(1)">🎀</button>
+    <button class="surprise-box" onclick="revealSurprise(2)">💌</button>
+    <button class="surprise-box" onclick="revealSurprise(3)">🧸</button>
+    <button class="surprise-box" onclick="revealSurprise(4)">🌷</button>
+    <button class="surprise-box" onclick="revealSurprise(5)">⭐</button>
+  </div>
+
+  <div class="surprise-message" id="surpriseMessage"></div>
+  <p style="font-size:13px;">you can choose another one too. ♡</p>
+</section>
 <section>
   <span class="decor star3">♡</span>
   <div class="eyebrow">A LITTLE GAME FOR YOU</div>
@@ -698,6 +834,42 @@ function loadSong(videoId, songTitle) {
 
   document.getElementById("nowPlaying").textContent =
     "now playing: " + songTitle + " ♡";
+}
+
+// BIRTHDAY COUNTDOWN
+function updateCountdown() {
+  const birthday = new Date(2026, 11, 21, 0, 0, 0).getTime();
+  const now = new Date().getTime();
+  const distance = birthday - now;
+
+  const days = Math.max(0, Math.floor(distance / (1000 * 60 * 60 * 24)));
+  const hours = Math.max(0, Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+  const minutes = Math.max(0, Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)));
+  const seconds = Math.max(0, Math.floor((distance % (1000 * 60)) / 1000));
+
+  document.getElementById("countDays").textContent = String(days).padStart(2, "0");
+  document.getElementById("countHours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("countMinutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("countSeconds").textContent = String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// PICK A LITTLE SURPRISE
+const surpriseMessages = [
+  "surpriseee! if i could give you one thing today, it'd be a hug that lasts a little longer. i love you, bayikkk. 🤍",
+  "a little reminder: you make ordinary moments feel special to me. thank you for being youuu. ♡",
+  "one free coupon for unlimited kisses from me. HAHAHAHA. redeem whenever you see me!!",
+  "if i were there right now, i'd be giving you the biggest cuddle. you're my favorite comfort person. 🧸",
+  "i hope your days bloom with happiness, little victories, and beautiful surprises. you deserve them all. 🌷",
+  "no matter how old you get, you'll always be my favorite boy to annoy and love. ⭐"
+];
+
+function revealSurprise(index) {
+  const message = document.getElementById("surpriseMessage");
+  message.textContent = surpriseMessages[index];
+  message.style.display = "block";
 }
 </script>
 </body>
