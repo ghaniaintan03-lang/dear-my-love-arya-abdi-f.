@@ -330,6 +330,46 @@ footer {
     min-height: 85px;
   }
 }
+  /* MAKE A WISH CAKE */
+
+.cake-card {
+  width: min(100%, 520px);
+  padding: 30px 20px;
+  margin: 20px auto;
+  border-radius: 28px;
+  background: #ffffffb8;
+  border: 1px solid white;
+  box-shadow: 0 12px 35px #8eafd326;
+}
+
+.cake-emoji {
+  font-size: 105px;
+  margin: 20px 0;
+  display: inline-block;
+  animation: cakeBounce 2s ease-in-out infinite;
+  filter: drop-shadow(0 8px 8px #8eafd333);
+}
+
+@keyframes cakeBounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+.cake-message {
+  display: none;
+  margin: 20px auto 0;
+  padding: 20px;
+  border-radius: 18px;
+  background: #edf4fc;
+  color: #71839a;
+  line-height: 1.9;
+  animation: cakeAppear .6s ease;
+}
+
+@keyframes cakeAppear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 </style>
 </head>
 
@@ -377,6 +417,27 @@ footer {
       </div>
     </div>
     <p style="font-size:13px; margin-bottom:0;">until december 21st, my favorite boy. 🤍</p>
+  </div>
+</section>
+  <div class="cake-candles">
+      <button onclick="blowCandles()" id="candleOne">🕯️</button>
+      <button onclick="blowCandles()" id="candleTwo">🕯️</button>
+      <button onclick="blowCandles()" id="candleThree">🕯️</button>
+    </div>
+
+    <div class="cake-emoji">🎂</div>
+
+    <p style="font-size:14px;">
+      tap a candle to make your wish come true! ♡
+    </p>
+
+    <div class="cake-message" id="cakeMessage">
+      <h2>HAPPY BIRTHDAYYYY!! 🤍</h2>
+      you did it, bayikkk! all your candles are out.
+      i hope your wish finds its way to you.
+      sending you the biggest birthday hug everrr!
+      i love youuu. ♡
+    </div>
   </div>
 </section>
 <section id="letter">
@@ -759,6 +820,25 @@ happy birthday once again, my favorite boy. i hope life treats you gently, today
 </footer>
 
 <script>
+  // MAKE A WISH CAKE
+let candlesBlown = false;
+
+function blowCandles() {
+  if (candlesBlown) return;
+
+  candlesBlown = true;
+
+  document.getElementById("candleOne").textContent = "💨";
+  document.getElementById("candleTwo").textContent = "💨";
+  document.getElementById("candleThree").textContent = "💨";
+
+  document.getElementById("cakeMessage").style.display = "block";
+
+  document.querySelector(".cake-card > p").textContent =
+    "you made your wish, bayikkk! ♡";
+
+  document.querySelector(".cake-candles").style.opacity = "0.7";
+}
 function goTo(id) {
   document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
