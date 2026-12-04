@@ -370,6 +370,152 @@ footer {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
+  /* HORIZONTAL MUSIC PLAYLIST */
+
+.music-carousel {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 15px 5px 22px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #b8cce4 transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.music-item {
+  flex: 0 0 190px;
+  min-height: 175px;
+  padding: 20px 17px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ffffff, #e8f2ff);
+  border: 1px solid #ffffff;
+  box-shadow: 0 8px 22px #8eafd326;
+  color: #466384;
+  text-align: left;
+  scroll-snap-align: start;
+  cursor: pointer;
+  transition: .25s ease;
+  font-family: Georgia, serif;
+}
+
+.music-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px #8eafd340;
+}
+
+.music-item .song-number {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #91a9c6;
+  margin-bottom: 22px;
+}
+
+.music-item .song-title {
+  display: block;
+  font-size: 18px;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.music-item .song-artist {
+  display: block;
+  font-size: 12px;
+  color: #91a9c6;
+}
+
+.music-item.active {
+  background: linear-gradient(145deg, #dcecff, #c8ddf5);
+  border: 1px solid #a9c5e5;
+}
+
+.music-item.active .song-number::after {
+  content: "  ♡ PLAYING";
+  letter-spacing: 1px;
+  font-size: 9px;
+}
+
+.music-player {
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 18px;
+  margin-top: 12px;
+}
+  /* EARLY BIRTHDAY PLAYLIST */
+.early-music {
+  width: min(100%, 700px);
+  margin: 25px auto;
+}
+
+.early-music-carousel {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 15px 5px 22px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #b8cce4 transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.early-song {
+  flex: 0 0 190px;
+  min-height: 175px;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid white;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fff, #e5f1ff);
+  box-shadow: 0 8px 22px #8eafd326;
+  color: #466384;
+  text-align: left;
+  font-family: Georgia, serif;
+  scroll-snap-align: start;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.early-song:hover {
+  transform: translateY(-5px);
+}
+
+.early-song.active {
+  background: linear-gradient(145deg, #dcecff, #c8ddf5);
+  border-color: #a9c5e5;
+}
+
+.early-song-number {
+  display: block;
+  color: #91a9c6;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.early-song-title {
+  display: block;
+  font-size: 18px;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.early-song-artist {
+  display: block;
+  color: #91a9c6;
+  font-size: 12px;
+}
+
+.early-music-player {
+  width: 100%;
+  max-width: 500px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 18px;
+  margin-top: 12px;
+}
 </style>
 </head>
 
@@ -387,6 +533,76 @@ footer {
   <p>i made a little something for someone who means so much to me.</p>
   <button onclick="goTo('letter')">please open your surprise ♡</button>
   <p style="font-size:13px">scroll down to explore our little world ✧</p>
+</section>
+  <!-- A LITTLE MUSIC FOR YOU -->
+<section>
+  <span class="decor star2">♫</span>
+  <span class="decor star3">♡</span>
+
+  <div class="eyebrow">A LITTLE MUSIC FOR YOU</div>
+  <h2>some songs for my favorite boy ♡</h2>
+  <p>
+    a little collection of songs for you to enjoy.
+    pick whichever one you like, bayikkk. 🤍
+  </p>
+
+  <div class="early-music">
+    <div class="early-music-carousel">
+
+      <button class="early-song active"
+        onclick="playEarlySong('cVzJCxk7p8g','Panasea — RumahSakit',this)">
+        <span class="early-song-number">01 ♡</span>
+        <span class="early-song-title">Panasea</span>
+        <span class="early-song-artist">RumahSakit</span>
+      </button>
+
+      <button class="early-song"
+        onclick="playEarlySong('ITnT4L988G0','Everything — The Black Skirts',this)">
+        <span class="early-song-number">02 ♡</span>
+        <span class="early-song-title">Everything</span>
+        <span class="early-song-artist">The Black Skirts</span>
+      </button>
+
+      <button class="early-song"
+        onclick="playEarlySong('_3GKsIFtEoE','Coming Up Roses — Harry Styles',this)">
+        <span class="early-song-number">03 ♡</span>
+        <span class="early-song-title">Coming Up Roses</span>
+        <span class="early-song-artist">Harry Styles</span>
+      </button>
+
+      <button class="early-song"
+        onclick="playEarlySong('vjC0OlRZfxQ','Kekal — Nadin Amizah',this)">
+        <span class="early-song-number">04 ♡</span>
+        <span class="early-song-title">Kekal</span>
+        <span class="early-song-artist">Nadin Amizah</span>
+      </button>
+
+      <button class="early-song"
+        onclick="playEarlySong('KxfGEV67cRM','The Only Exception — Paramore',this)">
+        <span class="early-song-number">05 ♡</span>
+        <span class="early-song-title">The Only Exception</span>
+        <span class="early-song-artist">Paramore</span>
+      </button>
+
+    </div>
+
+    <p id="earlyNowPlaying" style="font-size:14px;">
+      now playing: Panasea — RumahSakit ♡
+    </p>
+
+    <iframe
+      id="earlyMusicPlayer"
+      class="early-music-player"
+      src="https://www.youtube-nocookie.com/embed/cVzJCxk7p8g"
+      title="A little music for you"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+
+    <p style="font-size:13px;">
+      swipe, choose, and enjoy your little songs. ♡
+    </p>
+  </div>
 </section>
 <!-- BIRTHDAY COUNTDOWN -->
 <section>
@@ -419,7 +635,20 @@ footer {
     <p style="font-size:13px; margin-bottom:0;">until december 21st, my favorite boy. 🤍</p>
   </div>
 </section>
-  <div class="cake-candles">
+ <!-- MAKE A WISH CAKE -->
+<section id="make-a-wish">
+  <span class="decor star1">✧</span>
+  <span class="decor star4">♡</span>
+
+  <div class="eyebrow">A LITTLE BIRTHDAY MAGIC</div>
+  <h2>make a wish, my love! 🎂</h2>
+  <p>
+    close your eyes, make a little wish,
+    and blow out your candles, bayikkk. ♡
+  </p>
+
+  <div class="cake-card">
+    <div class="cake-candles">
       <button onclick="blowCandles()" id="candleOne">🕯️</button>
       <button onclick="blowCandles()" id="candleTwo">🕯️</button>
       <button onclick="blowCandles()" id="candleThree">🕯️</button>
@@ -913,6 +1142,21 @@ function loadSong(videoId, songTitle) {
 
   document.getElementById("nowPlaying").textContent =
     "now playing: " + songTitle + " ♡";
+}
+  // EARLY BIRTHDAY PLAYLIST
+function playEarlySong(videoId, songTitle, selectedCard) {
+  document.getElementById("earlyMusicPlayer").src =
+    "https://www.youtube-nocookie.com/embed/" +
+    videoId + "?autoplay=1";
+
+  document.getElementById("earlyNowPlaying").textContent =
+    "now playing: " + songTitle + " ♡";
+
+  document.querySelectorAll(".early-song").forEach(card => {
+    card.classList.remove("active");
+  });
+
+  selectedCard.classList.add("active");
 }
 
 // BIRTHDAY COUNTDOWN
