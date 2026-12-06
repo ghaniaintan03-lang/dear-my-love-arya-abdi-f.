@@ -516,13 +516,13 @@ footer {
   border-radius: 18px;
   margin-top: 12px;
 }
-  /* NAILONG SURPRISE */
+ /* NAILONG SURPRISE */
 .nailong-popup {
   position: fixed;
   bottom: 20px;
   right: 20px;
   z-index: 9999;
-  display: flex;
+  display: none;
   align-items: center;
   gap: 12px;
   max-width: 310px;
@@ -532,6 +532,7 @@ footer {
   border-radius: 22px;
   box-shadow: 0 8px 25px #789fc955;
   animation: nailongAppear 0.8s ease;
+  pointer-events: auto;
 }
 
 .nailong-popup img {
@@ -1233,12 +1234,29 @@ function playEarlySong(videoId, songTitle, selectedCard) {
 
   selectedCard.classList.add("active");
 }
- setTimeout(() => {
+// NAILONG SURPRISE
+function showNailong(message, image) {
+  const popup = document.getElementById("nailongPopup");
+  const nailongImage = document.getElementById("nailongImage");
+  const nailongMessage = document.getElementById("nailongMessage");
+
+  popup.classList.remove("hide");
+  popup.style.display = "flex";
+
+  nailongImage.src = image;
+  nailongMessage.textContent = message;
+}
+
+function closeNailong() {
+  const popup = document.getElementById("nailongPopup");
+
+  popup.classList.add("hide");
+
+  setTimeout(() => {
     popup.style.display = "none";
     popup.classList.remove("hide");
   }, 500);
 }
-
 function showBirthdayNailong() {
   showNailong(
     "HAPPY 20TH BIRTHDAY, MY LOVEEE!! 🎂♡",
@@ -1248,10 +1266,14 @@ function showBirthdayNailong() {
 
 // SHOW NAILONG WHEN THE WEBSITE OPENS
 setTimeout(() => {
-  showNailong(
-    "heyyyy, someone's special day is cominggg! ♡",
-    "images/nailong-welcome.gif"
-  );
+  const birthday = new Date(2026, 11, 21, 0, 0, 0).getTime();
+
+  if (Date.now() < birthday) {
+    showNailong(
+      "heyyyy, someone's special day is cominggg! ♡",
+      "images/nailong-welcome.gif"
+    );
+  }
 }, 1000);
 // BIRTHDAY COUNTDOWN
   let birthdayNailongShown = false;
