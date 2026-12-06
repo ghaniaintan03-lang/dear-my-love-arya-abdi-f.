@@ -516,6 +516,81 @@ footer {
   border-radius: 18px;
   margin-top: 12px;
 }
+  /* NAILONG SURPRISE */
+.nailong-popup {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 310px;
+  padding: 12px 16px;
+  background: #ffffffed;
+  border: 2px solid #c9e6ff;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px #789fc955;
+  animation: nailongAppear 0.8s ease;
+}
+
+.nailong-popup img {
+  width: 105px;
+  height: 105px;
+  object-fit: contain;
+}
+
+.nailong-message {
+  color: #466384;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.nailong-close {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  border: none;
+  background: none;
+  color: #789fc9;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+@keyframes nailongAppear {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nailong-popup.hide {
+  animation: nailongDisappear 0.5s forwards;
+}
+
+@keyframes nailongDisappear {
+  to {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+}
+
+@media (max-width: 480px) {
+  .nailong-popup {
+    right: 10px;
+    bottom: 12px;
+    max-width: 285px;
+  }
+
+  .nailong-popup img {
+    width: 85px;
+    height: 85px;
+  }
+}
 </style>
 </head>
 
@@ -1158,12 +1233,36 @@ function playEarlySong(videoId, songTitle, selectedCard) {
 
   selectedCard.classList.add("active");
 }
+ setTimeout(() => {
+    popup.style.display = "none";
+    popup.classList.remove("hide");
+  }, 500);
+}
 
+function showBirthdayNailong() {
+  showNailong(
+    "HAPPY 20TH BIRTHDAY, MY LOVEEE!! 🎂♡",
+    "images/nailong-birthday.gif"
+  );
+}
+
+// SHOW NAILONG WHEN THE WEBSITE OPENS
+setTimeout(() => {
+  showNailong(
+    "heyyyy, someone's special day is cominggg! ♡",
+    "images/nailong-welcome.gif"
+  );
+}, 1000);
 // BIRTHDAY COUNTDOWN
+  let birthdayNailongShown = false;
 function updateCountdown() {
   const birthday = new Date(2026, 11, 21, 0, 0, 0).getTime();
   const now = new Date().getTime();
   const distance = birthday - now;
+  if (distance <= 0 && !birthdayNailongShown) {
+  birthdayNailongShown = true;
+  showBirthdayNailong();
+}
 
   const days = Math.max(0, Math.floor(distance / (1000 * 60 * 60 * 24)));
   const hours = Math.max(0, Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
@@ -1195,6 +1294,18 @@ function revealSurprise(index) {
   message.style.display = "block";
 }
 </script>
+  <!-- NAILONG SURPRISE POPUP -->
+<div class="nailong-popup" id="nailongPopup" style="display: none;">
+  <button class="nailong-close" onclick="closeNailong()">×</button>
+
+  <img id="nailongImage"
+       src="images/nailong-welcome.gif"
+       alt="Cute Nailong">
+
+  <div class="nailong-message" id="nailongMessage">
+    heyyyy, someone's special day is cominggg! ♡
+  </div>
+</div>
 </body>
 </html>
 
